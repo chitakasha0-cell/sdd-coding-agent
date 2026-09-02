@@ -1,0 +1,23 @@
+[project]
+name = "sdd-coding-agent"
+version = "1.0.0"
+description = "Spec-Driven Development (SDD) workflow automation: AGENTS.md-aware spec generator and 6-point linter, isolated git worktree self-healing test runner, and diff-vs-spec PR security auditor."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.9.0",
+    "uvicorn>=0.32.0",
+    "anyio>=4.6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.7.0"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
