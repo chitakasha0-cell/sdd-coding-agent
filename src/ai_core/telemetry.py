@@ -164,3 +164,17 @@ async def _call_asgi(
 
     await app(scope, receive, send)
     return status_code, resp_headers, b"".join(chunks)
+
+
+def invoke_asgi(
+    app: Any,
+    method: str,
+    path: str,
+    headers: dict[str, str] | None = None,
+    json_body: Any = None,
+    query: dict[str, str] | None = None,
+) -> tuple[int, dict[str, str], Any]:
+    """Synchronously invoke an ASGI app and decode JSON response if applicable."""
+    status, resp_headers, raw = anyio.run(
+        _call_asgi, app, method, path, headers, json_body, query
+    )
