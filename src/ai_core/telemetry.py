@@ -178,3 +178,6 @@ def invoke_asgi(
     status, resp_headers, raw = anyio.run(
         _call_asgi, app, method, path, headers, json_body, query
     )
+    if resp_headers.get("content-type", "").startswith("application/json") and raw:
+        return status, resp_headers, json.loads(raw.decode("utf-8"))
+    return status, resp_headers, raw.decode("utf-8", errors="replace")
