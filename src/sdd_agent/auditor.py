@@ -8,3 +8,9 @@ from pydantic import BaseModel, Field
 
 from sdd_agent.spec import FeatureSpec
 from sdd_agent.worktree_runner import WorktreeRunResult
+
+_SECURITY_SMELLS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^\+.*eval\(", re.MULTILINE), "Added call to eval() detected in diff."),
+    (re.compile(r"^\+.*shell\s*=\s*True", re.MULTILINE), "Added subprocess shell=True detected in diff."),
+    (re.compile(r"^\+.*sk-[A-Za-z0-9_-]{8,}", re.MULTILINE), "Hardcoded API key pattern detected in diff."),
+]
