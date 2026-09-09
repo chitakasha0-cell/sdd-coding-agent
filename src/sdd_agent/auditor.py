@@ -19,3 +19,4 @@ _SECURITY_SMELLS: list[tuple[re.Pattern[str], str]] = [
 class PRAuditReport(BaseModel):
     ticket_id: str
     approved: bool
+    spec_drift_files: list[str] = Field(default_factory=list)
