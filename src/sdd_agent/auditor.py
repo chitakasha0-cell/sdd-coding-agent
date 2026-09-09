@@ -21,3 +21,4 @@ class PRAuditReport(BaseModel):
     approved: bool
     spec_drift_files: list[str] = Field(default_factory=list)
     security_findings: list[str] = Field(default_factory=list)
+    tests_passed: bool
