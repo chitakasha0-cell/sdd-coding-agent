@@ -17,3 +17,4 @@ _SECURITY_SMELLS: list[tuple[re.Pattern[str], str]] = [
 
 
 class PRAuditReport(BaseModel):
+    ticket_id: str
