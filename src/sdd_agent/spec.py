@@ -1,0 +1,7 @@
+"""Spec generator, AGENTS.md loader, and completeness linter for Spec-Driven Development."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from pydantic import BaseModel, Field
