@@ -26,3 +26,4 @@ class PRAuditReport(BaseModel):
 
 
 class PRDiffAuditor:
+    """Audits worktree diffs against the approved FeatureSpec."""
