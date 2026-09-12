@@ -32,3 +32,28 @@ class PRDiffAuditor:
         allowed = set(spec.target_files)
         drift = [f for f in run_result.changed_files if f not in allowed]
         sec_findings = [msg for pat, msg in _SECURITY_SMELLS if pat.search(run_result.diff_text)]
+        approved = run_result.tests_passed and not drift and not sec_findings
+
+        if approved:
+            summary = (
+                f"PR approved: {len(run_result.changed_files)} file(s) match spec, "
+                f"0 security findings, tests passed in {run_result.attempts} attempt(s)."
+            )
+        else:
+            reasons = []
+            if not run_result.tests_passed:
+                reasons.append("verification tests failed")
+            if drift:
+                reasons.append(f"spec drift in {drift}")
+            if sec_findings:
+                reasons.append(f"{len(sec_findings)} security finding(s)")
+            summary = "PR blocked: " + "; ".join(reasons)
+
+        return PRAuditReport(
+            ticket_id=spec.ticket_id,
+            approved=approved,
+            spec_drift_files=drift,
+            security_findings=sec_findings,
+            tests_passed=run_result.tests_passed,
+            summary=summary,
+        )
