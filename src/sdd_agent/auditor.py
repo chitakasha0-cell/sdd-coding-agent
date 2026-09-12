@@ -23,3 +23,6 @@ class PRAuditReport(BaseModel):
     security_findings: list[str] = Field(default_factory=list)
     tests_passed: bool
     summary: str
+
+
+class PRDiffAuditor:
