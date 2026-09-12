@@ -27,3 +27,8 @@ class PRAuditReport(BaseModel):
 
 class PRDiffAuditor:
     """Audits worktree diffs against the approved FeatureSpec."""
+
+    def audit(self, spec: FeatureSpec, run_result: WorktreeRunResult) -> PRAuditReport:
+        allowed = set(spec.target_files)
+        drift = [f for f in run_result.changed_files if f not in allowed]
+        sec_findings = [msg for pat, msg in _SECURITY_SMELLS if pat.search(run_result.diff_text)]
