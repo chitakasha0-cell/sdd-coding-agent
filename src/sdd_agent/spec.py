@@ -13,3 +13,4 @@ class FeatureSpec(BaseModel):
     ticket_id: str
     title: str
     summary: str
+    target_files: list[str] = Field(default_factory=list)
