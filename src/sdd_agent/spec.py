@@ -9,3 +9,5 @@ from pydantic import BaseModel, Field
 
 class FeatureSpec(BaseModel):
     """Structured technical specification reviewed prior to agent coding."""
+
+    ticket_id: str
