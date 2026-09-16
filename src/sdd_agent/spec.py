@@ -12,3 +12,4 @@ class FeatureSpec(BaseModel):
 
     ticket_id: str
     title: str
+    summary: str
