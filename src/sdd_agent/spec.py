@@ -15,3 +15,4 @@ class FeatureSpec(BaseModel):
     summary: str
     target_files: list[str] = Field(default_factory=list)
     acceptance_criteria: list[str] = Field(default_factory=list)
+    edge_cases: list[str] = Field(default_factory=list)
