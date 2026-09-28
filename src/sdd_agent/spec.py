@@ -22,3 +22,4 @@ class FeatureSpec(BaseModel):
 
 class SpecLintResult(BaseModel):
     score: int
+    max_score: int = 6
