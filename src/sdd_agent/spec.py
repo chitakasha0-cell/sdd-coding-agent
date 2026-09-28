@@ -18,3 +18,6 @@ class FeatureSpec(BaseModel):
     edge_cases: list[str] = Field(default_factory=list)
     verification_commands: list[str] = Field(default_factory=list)
     agents_conventions: list[str] = Field(default_factory=list)
+
+
+class SpecLintResult(BaseModel):
