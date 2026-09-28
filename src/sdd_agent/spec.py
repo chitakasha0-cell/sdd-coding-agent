@@ -17,3 +17,4 @@ class FeatureSpec(BaseModel):
     acceptance_criteria: list[str] = Field(default_factory=list)
     edge_cases: list[str] = Field(default_factory=list)
     verification_commands: list[str] = Field(default_factory=list)
+    agents_conventions: list[str] = Field(default_factory=list)
