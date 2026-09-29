@@ -24,3 +24,4 @@ class SpecLintResult(BaseModel):
     score: int
     max_score: int = 6
     passed: bool
+    warnings: list[str] = Field(default_factory=list)
