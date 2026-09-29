@@ -40,3 +40,15 @@ class SpecGenerator:
             if ln.strip().startswith("- ")
         ]
         return lines[:6]
+
+    def generate(
+        self,
+        *,
+        ticket_id: str,
+        title: str,
+        prompt: str,
+        target_files: list[str],
+        repo_path: str | Path | None = None,
+        verification_commands: list[str] | None = None,
+    ) -> FeatureSpec:
+        conventions = self.load_agents_conventions(repo_path) if repo_path else []
