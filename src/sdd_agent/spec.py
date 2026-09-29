@@ -29,3 +29,14 @@ class SpecLintResult(BaseModel):
 
 class SpecGenerator:
     """Drafts a structured FeatureSpec grounded in repository AGENTS.md rules."""
+
+    def load_agents_conventions(self, repo_path: str | Path) -> list[str]:
+        agents_file = Path(repo_path) / "AGENTS.md"
+        if not agents_file.is_file():
+            return []
+        lines = [
+            ln.strip("- ").strip()
+            for ln in agents_file.read_text(encoding="utf-8").splitlines()
+            if ln.strip().startswith("- ")
+        ]
+        return lines[:6]
