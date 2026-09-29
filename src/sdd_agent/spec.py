@@ -28,3 +28,4 @@ class SpecLintResult(BaseModel):
 
 
 class SpecGenerator:
+    """Drafts a structured FeatureSpec grounded in repository AGENTS.md rules."""
