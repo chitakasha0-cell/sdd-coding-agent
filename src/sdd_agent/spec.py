@@ -52,3 +52,20 @@ class SpecGenerator:
         verification_commands: list[str] | None = None,
     ) -> FeatureSpec:
         conventions = self.load_agents_conventions(repo_path) if repo_path else []
+        return FeatureSpec(
+            ticket_id=ticket_id,
+            title=title,
+            summary=prompt.strip(),
+            target_files=target_files,
+            acceptance_criteria=[
+                f"Implement requested behavior for {title}",
+                "Add or update automated tests covering happy path and boundary cases",
+                "All verification commands exit with status 0",
+            ],
+            edge_cases=[
+                "Handle empty or invalid input without unhandled exceptions",
+                "Preserve backward compatibility with existing callers",
+            ],
+            verification_commands=verification_commands or ["python3 -m unittest discover -v"],
+            agents_conventions=conventions,
+        )
