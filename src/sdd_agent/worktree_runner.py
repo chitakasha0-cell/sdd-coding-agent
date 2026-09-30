@@ -1,0 +1,14 @@
+"""Isolated git worktree executor with self-healing test-and-repair loop."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import uuid
+from collections.abc import Callable
+from pathlib import Path
+
+from pydantic import BaseModel, Field
+
+from sdd_agent.spec import FeatureSpec
