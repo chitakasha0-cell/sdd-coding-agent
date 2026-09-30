@@ -87,3 +87,25 @@ class SpecLinter:
             score += 1
         else:
             warnings.append("No target_files declared; high risk of spec drift.")
+
+        if len(spec.acceptance_criteria) >= 2:
+            score += 1
+        else:
+            warnings.append("Need at least 2 explicit acceptance criteria.")
+
+        if spec.edge_cases:
+            score += 1
+        else:
+            warnings.append("No edge cases specified.")
+
+        if spec.verification_commands:
+            score += 1
+        else:
+            warnings.append("Missing verification_commands for automated test gate.")
+
+        if not any(".." in p or p.startswith("/") for p in spec.target_files):
+            score += 1
+        else:
+            warnings.append("target_files must be repo-relative paths.")
+
+        return SpecLintResult(score=score, max_score=6, passed=score >= 5, warnings=warnings)
