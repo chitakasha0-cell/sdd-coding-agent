@@ -12,3 +12,6 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from sdd_agent.spec import FeatureSpec
+
+
+class FilePatch(BaseModel):
