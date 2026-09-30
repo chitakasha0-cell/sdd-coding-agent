@@ -69,3 +69,6 @@ class SpecGenerator:
             verification_commands=verification_commands or ["python3 -m unittest discover -v"],
             agents_conventions=conventions,
         )
+
+
+class SpecLinter:
