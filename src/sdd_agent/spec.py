@@ -72,3 +72,4 @@ class SpecGenerator:
 
 
 class SpecLinter:
+    """Checks spec completeness across six criteria before launching coding execution."""
