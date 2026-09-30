@@ -73,3 +73,17 @@ class SpecGenerator:
 
 class SpecLinter:
     """Checks spec completeness across six criteria before launching coding execution."""
+
+    def lint(self, spec: FeatureSpec) -> SpecLintResult:
+        warnings: list[str] = []
+        score = 0
+
+        if len(spec.summary) >= 15:
+            score += 1
+        else:
+            warnings.append("Summary is too brief (<15 chars).")
+
+        if spec.target_files:
+            score += 1
+        else:
+            warnings.append("No target_files declared; high risk of spec drift.")
