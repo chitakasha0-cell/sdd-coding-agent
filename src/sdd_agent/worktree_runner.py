@@ -17,3 +17,6 @@ from sdd_agent.spec import FeatureSpec
 class FilePatch(BaseModel):
     relative_path: str
     content: str
+
+
+class WorktreeRunResult(BaseModel):
