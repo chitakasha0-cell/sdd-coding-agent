@@ -22,3 +22,4 @@ class FilePatch(BaseModel):
 class WorktreeRunResult(BaseModel):
     branch_name: str
     worktree_path: str
+    attempts: int
