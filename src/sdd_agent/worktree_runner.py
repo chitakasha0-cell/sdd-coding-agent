@@ -20,3 +20,4 @@ class FilePatch(BaseModel):
 
 
 class WorktreeRunResult(BaseModel):
+    branch_name: str
