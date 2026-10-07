@@ -25,3 +25,4 @@ class WorktreeRunResult(BaseModel):
     attempts: int
     tests_passed: bool
     test_output: str
+    changed_files: list[str] = Field(default_factory=list)
