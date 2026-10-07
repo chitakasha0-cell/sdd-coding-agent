@@ -26,3 +26,4 @@ class WorktreeRunResult(BaseModel):
     tests_passed: bool
     test_output: str
     changed_files: list[str] = Field(default_factory=list)
+    diff_text: str = ""
