@@ -24,3 +24,4 @@ class WorktreeRunResult(BaseModel):
     worktree_path: str
     attempts: int
     tests_passed: bool
+    test_output: str
