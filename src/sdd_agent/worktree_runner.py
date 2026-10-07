@@ -27,3 +27,6 @@ class WorktreeRunResult(BaseModel):
     test_output: str
     changed_files: list[str] = Field(default_factory=list)
     diff_text: str = ""
+
+
+RepairFn = Callable[[int, str, FeatureSpec], list[FilePatch]]
