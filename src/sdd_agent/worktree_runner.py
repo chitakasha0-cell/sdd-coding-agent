@@ -34,3 +34,6 @@ RepairFn = Callable[[int, str, FeatureSpec], list[FilePatch]]
 
 class WorktreeRunner:
     """Runs code patches and verification commands inside an isolated git worktree."""
+
+    def __init__(self, repo_path: str | Path) -> None:
+        self.repo_path = Path(repo_path).resolve()
