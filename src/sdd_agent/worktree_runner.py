@@ -37,3 +37,12 @@ class WorktreeRunner:
 
     def __init__(self, repo_path: str | Path) -> None:
         self.repo_path = Path(repo_path).resolve()
+
+    def _git(self, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["git", *args],
+            cwd=str(cwd or self.repo_path),
+            text=True,
+            capture_output=True,
+            check=True,
+        )
