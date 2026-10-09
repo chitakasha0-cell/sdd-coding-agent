@@ -30,3 +30,6 @@ class WorktreeRunResult(BaseModel):
 
 
 RepairFn = Callable[[int, str, FeatureSpec], list[FilePatch]]
+
+
+class WorktreeRunner:
