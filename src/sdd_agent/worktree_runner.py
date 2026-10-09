@@ -70,3 +70,79 @@ class WorktreeRunner:
 
         self._git("worktree", "add", "-b", branch, str(wt_dir), "HEAD")
         test_output = ""
+        tests_passed = False
+        attempts = 0
+        run_env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+
+        try:
+            current_patches = initial_patches
+            for attempt in range(1, max_attempts + 1):
+                attempts = attempt
+                self._apply_patches(wt_dir, current_patches)
+                all_ok = True
+                outputs: list[str] = []
+                for cmd in spec.verification_commands:
+                    proc = subprocess.run(
+                        cmd,
+                        cwd=str(wt_dir),
+                        shell=True,
+                        text=True,
+                        capture_output=True,
+                        env=run_env,
+                        check=False,
+                    )
+                    outputs.append(f"$ {cmd}\n{proc.stdout}{proc.stderr}".strip())
+                    if proc.returncode != 0:
+                        all_ok = False
+                        break
+                test_output = "\n---\n".join(outputs)
+                if all_ok:
+                    tests_passed = True
+                    break
+                if repair_fn is None or attempt >= max_attempts:
+                    break
+                current_patches = repair_fn(attempt, test_output, spec)
+
+            for cache_dir in wt_dir.rglob("__pycache__"):
+                shutil.rmtree(cache_dir, ignore_errors=True)
+            self._git("add", "-A", cwd=wt_dir)
+            diff_proc = subprocess.run(
+                ["git", "diff", "--cached"],
+                cwd=str(wt_dir),
+                text=True,
+                capture_output=True,
+                check=True,
+            )
+            names_proc = subprocess.run(
+                ["git", "diff", "--cached", "--name-only"],
+                cwd=str(wt_dir),
+                text=True,
+                capture_output=True,
+                check=True,
+            )
+            changed = [ln.strip() for ln in names_proc.stdout.splitlines() if ln.strip()]
+            return WorktreeRunResult(
+                branch_name=branch,
+                worktree_path=str(wt_dir),
+                attempts=attempts,
+                tests_passed=tests_passed,
+                test_output=test_output,
+                changed_files=changed,
+                diff_text=diff_proc.stdout,
+            )
+        finally:
+            if cleanup:
+                subprocess.run(
+                    ["git", "worktree", "remove", "--force", str(wt_dir)],
+                    cwd=str(self.repo_path),
+                    capture_output=True,
+                    check=False,
+                )
+                if wt_dir.exists():
+                    shutil.rmtree(wt_dir, ignore_errors=True)
+                subprocess.run(
+                    ["git", "branch", "-D", branch],
+                    cwd=str(self.repo_path),
+                    capture_output=True,
+                    check=False,
+                )
