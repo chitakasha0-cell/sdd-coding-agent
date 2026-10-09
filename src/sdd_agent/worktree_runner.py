@@ -46,3 +46,12 @@ class WorktreeRunner:
             capture_output=True,
             check=True,
         )
+
+    def _apply_patches(self, worktree_dir: Path, patches: list[FilePatch]) -> None:
+        for patch in patches:
+            rel = Path(patch.relative_path)
+            dest = (worktree_dir / rel).resolve()
+            if dest != worktree_dir and worktree_dir not in dest.parents:
+                raise PermissionError(f"Patch path escapes worktree: {patch.relative_path}")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(patch.content, encoding="utf-8")
