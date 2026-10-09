@@ -33,3 +33,4 @@ RepairFn = Callable[[int, str, FeatureSpec], list[FilePatch]]
 
 
 class WorktreeRunner:
+    """Runs code patches and verification commands inside an isolated git worktree."""
