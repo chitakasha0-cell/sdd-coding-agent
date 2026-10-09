@@ -55,3 +55,18 @@ class WorktreeRunner:
                 raise PermissionError(f"Patch path escapes worktree: {patch.relative_path}")
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(patch.content, encoding="utf-8")
+
+    def run_with_self_heal(
+        self,
+        spec: FeatureSpec,
+        initial_patches: list[FilePatch],
+        *,
+        repair_fn: RepairFn | None = None,
+        max_attempts: int = 3,
+        cleanup: bool = True,
+    ) -> WorktreeRunResult:
+        branch = f"sdd/{spec.ticket_id.lower()}-{uuid.uuid4().hex[:6]}"
+        wt_dir = (self.repo_path.parent / f".wt-{branch.replace('/', '-')}").resolve()
+
+        self._git("worktree", "add", "-b", branch, str(wt_dir), "HEAD")
+        test_output = ""
