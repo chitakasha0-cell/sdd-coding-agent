@@ -41,3 +41,56 @@ def _init_sandbox_repo(repo_dir: Path) -> None:
         check=True,
         capture_output=True,
     )
+
+
+def run_demo() -> dict[str, object]:
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp) / "sandbox"
+        repo.mkdir()
+        _init_sandbox_repo(repo)
+
+        spec = SpecGenerator().generate(
+            ticket_id="FEAT-101",
+            title="Safe division helper",
+            prompt="Add divide(a, b) with zero-division guard and unit test coverage.",
+            target_files=["calc.py", "test_calc.py"],
+            repo_path=repo,
+            verification_commands=["python3 -m unittest discover -v"],
+        )
+        lint_res = SpecLinter().lint(spec)
+
+        # Attempt 1 intentionally omits the zero guard so self-heal fixes it on Attempt 2
+        initial = [
+            FilePatch(
+                relative_path="calc.py",
+                content="def add(a: int, b: int) -> int:\n    return a + b\n\n"
+                "def divide(a: float, b: float) -> float:\n    return a / b\n",
+            ),
+            FilePatch(
+                relative_path="test_calc.py",
+                content="import unittest\nfrom calc import add, divide\nclass T(unittest.TestCase):\n"
+                "    def test_add(self): self.assertEqual(add(2, 3), 5)\n"
+                "    def test_div_zero(self): self.assertRaises(ValueError, divide, 1, 0)\n",
+            ),
+        ]
+
+        def repair(attempt: int, output: str, _: FeatureSpec) -> list[FilePatch]:
+            return [
+                FilePatch(
+                    relative_path="calc.py",
+                    content="def add(a: int, b: int) -> int:\n    return a + b\n\n"
+                    "def divide(a: float, b: float) -> float:\n"
+                    "    if b == 0:\n        raise ValueError('Cannot divide by zero')\n    return a / b\n",
+                )
+            ]
+
+        run_res = WorktreeRunner(repo).run_with_self_heal(spec, initial, repair_fn=repair)
+        audit = PRDiffAuditor().audit(spec, run_res)
+        return {
+            "project": "05-sdd-coding-agent",
+            "spec_lint": lint_res.model_dump(),
+            "worktree_attempts": run_res.attempts,
+            "tests_passed": run_res.tests_passed,
+            "changed_files": run_res.changed_files,
+            "pr_audit": audit.model_dump(),
+        }
