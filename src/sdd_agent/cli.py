@@ -94,3 +94,11 @@ def run_demo() -> dict[str, object]:
             "changed_files": run_res.changed_files,
             "pr_audit": audit.model_dump(),
         }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Spec-Driven Coding Agent CLI")
+    parser.add_argument("--demo", action="store_true", help="Run SDD worktree self-heal demo")
+    args = parser.parse_args()
+    if args.demo:
+        print(json.dumps(run_demo(), indent=2))
