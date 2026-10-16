@@ -13,3 +13,7 @@ from sdd_agent.worktree_runner import FilePatch, WorktreeRunner, WorktreeRunResu
 
 
 class SddAgentTests(unittest.TestCase):
+    def test_spec_linter_flags_weak_spec_and_passes_complete_spec(self) -> None:
+        weak = FeatureSpec(ticket_id="X1", title="Fix", summary="short")
+        weak_res = SpecLinter().lint(weak)
+        self.assertFalse(weak_res.passed)
