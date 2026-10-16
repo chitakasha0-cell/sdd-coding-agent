@@ -17,3 +17,13 @@ class SddAgentTests(unittest.TestCase):
         weak = FeatureSpec(ticket_id="X1", title="Fix", summary="short")
         weak_res = SpecLinter().lint(weak)
         self.assertFalse(weak_res.passed)
+
+        good = SpecGenerator().generate(
+            ticket_id="X2",
+            title="Token Counter",
+            prompt="Implement exact token budget tracker with unit tests.",
+            target_files=["budget.py"],
+        )
+        good_res = SpecLinter().lint(good)
+        self.assertTrue(good_res.passed)
+        self.assertEqual(good_res.score, 6)
