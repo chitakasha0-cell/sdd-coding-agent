@@ -10,3 +10,6 @@ from sdd_agent.auditor import PRDiffAuditor
 from sdd_agent.cli import _init_sandbox_repo
 from sdd_agent.spec import FeatureSpec, SpecGenerator, SpecLinter
 from sdd_agent.worktree_runner import FilePatch, WorktreeRunner, WorktreeRunResult
+
+
+class SddAgentTests(unittest.TestCase):
