@@ -27,3 +27,43 @@ class SddAgentTests(unittest.TestCase):
         good_res = SpecLinter().lint(good)
         self.assertTrue(good_res.passed)
         self.assertEqual(good_res.score, 6)
+
+    def test_worktree_self_heal_fixes_failing_test_on_second_attempt(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            _init_sandbox_repo(repo)
+            spec = SpecGenerator().generate(
+                ticket_id="SDD-9",
+                title="Multiply helper",
+                prompt="Add multiply(a, b) with unit test.",
+                target_files=["calc.py", "test_calc.py"],
+                repo_path=repo,
+                verification_commands=["python3 -m unittest discover -v"],
+            )
+            broken = [
+                FilePatch(
+                    relative_path="calc.py",
+                    content="def add(a, b): return a + b\ndef mul(a, b): return a + b\n",
+                ),
+                FilePatch(
+                    relative_path="test_calc.py",
+                    content="import unittest\nfrom calc import add, mul\nclass T(unittest.TestCase):\n"
+                    "    def test_add(self): self.assertEqual(add(2, 3), 5)\n"
+                    "    def test_mul(self): self.assertEqual(mul(3, 4), 12)\n",
+                ),
+            ]
+            run_res = WorktreeRunner(repo).run_with_self_heal(
+                spec,
+                broken,
+                repair_fn=lambda *_: [
+                    FilePatch(
+                        relative_path="calc.py",
+                        content="def add(a, b): return a + b\ndef mul(a, b): return a * b\n",
+                    )
+                ],
+            )
+            self.assertTrue(run_res.tests_passed)
+            self.assertEqual(run_res.attempts, 2)
+            audit = PRDiffAuditor().audit(spec, run_res)
+            self.assertTrue(audit.approved)
