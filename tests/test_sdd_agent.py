@@ -85,3 +85,6 @@ class SddAgentTests(unittest.TestCase):
             diff_text="+API_KEY = 'sk-secretkey123456'\n+eval(user_input)\n",
         )
         audit = PRDiffAuditor().audit(spec, run_res)
+        self.assertFalse(audit.approved)
+        self.assertEqual(audit.spec_drift_files, ["unauthorized_secret.py"])
+        self.assertEqual(len(audit.security_findings), 2)
