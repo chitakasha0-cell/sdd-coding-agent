@@ -96,3 +96,7 @@ class SddAgentTests(unittest.TestCase):
         self.assertEqual(demo["project"], "05-sdd-coding-agent")
         self.assertTrue(demo["tests_passed"])
         self.assertTrue(demo["pr_audit"]["approved"])
+
+
+if __name__ == "__main__":
+    unittest.main()
