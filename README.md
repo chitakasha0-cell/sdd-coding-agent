@@ -4,3 +4,9 @@ Implements **Spec-Driven Development (SDD)** and **AI Software Factory** workflo
 
 ## Features
 - **Spec Generator & Completeness Linter:** Enforces `AGENTS.md` conventions, explicit target files, edge cases, and verification commands before coding starts.
+- **Isolated Git Worktree Runner:** Creates temporary `git worktree` branches, applies edits safely, runs test suites, and retries via a self-healing repair callback.
+- **Diff-vs-Spec PR Auditor:** Flags out-of-scope file modifications (spec drift), hardcoded secrets, and unsafe calls (`eval`, `shell=True`).
+
+## Quickstart
+```bash
+PYTHONPATH=src python3 -m sdd_agent.cli --demo
