@@ -1,0 +1,6 @@
+# Spec-Driven Coding & PR Review Agent
+
+Implements **Spec-Driven Development (SDD)** and **AI Software Factory** workflows: turns feature tickets into linted technical specifications, implements changes inside isolated `git worktree` branches with a self-healing test loop, and audits `git diff` against the approved spec before merging.
+
+## Features
+- **Spec Generator & Completeness Linter:** Enforces `AGENTS.md` conventions, explicit target files, edge cases, and verification commands before coding starts.
