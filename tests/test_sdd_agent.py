@@ -67,3 +67,21 @@ class SddAgentTests(unittest.TestCase):
             self.assertEqual(run_res.attempts, 2)
             audit = PRDiffAuditor().audit(spec, run_res)
             self.assertTrue(audit.approved)
+
+    def test_pr_auditor_blocks_spec_drift_and_security_smell(self) -> None:
+        spec = SpecGenerator().generate(
+            ticket_id="SDD-10",
+            title="Config update",
+            prompt="Update config.py cleanly.",
+            target_files=["config.py"],
+        )
+        run_res = WorktreeRunResult(
+            branch_name="sdd/sdd-10",
+            worktree_path="/tmp/wt",
+            attempts=1,
+            tests_passed=True,
+            test_output="OK",
+            changed_files=["config.py", "unauthorized_secret.py"],
+            diff_text="+API_KEY = 'sk-secretkey123456'\n+eval(user_input)\n",
+        )
+        audit = PRDiffAuditor().audit(spec, run_res)
