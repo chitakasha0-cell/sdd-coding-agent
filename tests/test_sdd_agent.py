@@ -88,3 +88,11 @@ class SddAgentTests(unittest.TestCase):
         self.assertFalse(audit.approved)
         self.assertEqual(audit.spec_drift_files, ["unauthorized_secret.py"])
         self.assertEqual(len(audit.security_findings), 2)
+
+    def test_sdd_cli_demo_end_to_end(self) -> None:
+        from sdd_agent.cli import run_demo
+
+        demo = run_demo()
+        self.assertEqual(demo["project"], "05-sdd-coding-agent")
+        self.assertTrue(demo["tests_passed"])
+        self.assertTrue(demo["pr_audit"]["approved"])
