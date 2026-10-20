@@ -10,3 +10,9 @@ Implements **Spec-Driven Development (SDD)** and **AI Software Factory** workflo
 ## Quickstart
 ```bash
 PYTHONPATH=src python3 -m sdd_agent.cli --demo
+```
+
+## Standalone Setup & Verification
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
