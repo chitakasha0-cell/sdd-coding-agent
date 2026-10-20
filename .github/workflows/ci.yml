@@ -1,0 +1,6 @@
+name: sdd-coding-agent CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
