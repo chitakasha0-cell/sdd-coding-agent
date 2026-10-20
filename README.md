@@ -22,3 +22,9 @@ pip install -e ".[dev]"
 make test
 
 # Run lint checks
+make lint
+```
+
+## Optional Live LLM Configuration
+
+Copy `.env.example` to `.env` and set `LLM_BASE_URL` (e.g., Ollama `http://localhost:11434/v1`) or `OPENAI_API_KEY` to switch from `LocalEngineProvider` to a live model backend.
